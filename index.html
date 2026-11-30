@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hala — A Private Community</title>
-  <meta name="description" content="Hala is a private, members-only community. Membership is by application only." />
+  <meta name="description" content="Hala is a private, members-only community for the world&rsquo;s most distinguished Middle Easterners. Membership is by application or referral. Developed and operated by Hala App, LLC." />
   <link rel="icon" type="image/png" href="logo.png?v=5" />
   <link rel="apple-touch-icon" href="logo.png?v=5" />
   <meta property="og:title" content="Hala — A Private Community" />
@@ -22,22 +22,20 @@
       --hairline: rgba(34, 23, 42, 0.10);
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { height: 100%; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Manrope', system-ui, -apple-system, sans-serif;
       background: var(--cream);
       color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
 
     nav {
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
-      gap: 44px;
+      gap: 12px 44px;
       padding: 26px 24px;
       border-bottom: 1px solid var(--hairline);
     }
@@ -50,14 +48,14 @@
     }
     nav a:hover { color: var(--olive); }
 
-    main {
-      flex: 1;
+    .hero {
+      min-height: 72vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 64px 24px;
+      padding: 72px 24px;
     }
     .logo {
       width: 108px;
@@ -65,13 +63,13 @@
       border-radius: 50%;
     }
     .overline {
-      margin-top: 40px;
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.32em;
       text-transform: uppercase;
       color: var(--olive);
     }
+    .hero .overline { margin-top: 40px; }
     .line {
       margin-top: 14px;
       font-size: 17px;
@@ -95,12 +93,70 @@
       color: var(--muted);
     }
 
+    section {
+      border-top: 1px solid var(--hairline);
+      padding: 76px 24px;
+    }
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    h2 {
+      margin-top: 18px;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+    section p {
+      margin-top: 18px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+    section p.small { font-size: 14px; color: var(--muted); }
+    section a.link { color: var(--olive); border-bottom: 1px solid rgba(138, 16, 30, 0.3); }
+    .steps {
+      list-style: none;
+      margin-top: 30px;
+      text-align: left;
+      counter-reset: step;
+    }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 18px 0 18px 52px;
+      border-top: 1px solid var(--hairline);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .steps li:last-child { border-bottom: 1px solid var(--hairline); }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--olive);
+      color: var(--olive);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .steps b { font-weight: 600; }
+
     footer {
       border-top: 1px solid var(--hairline);
       padding: 30px 24px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
-      gap: 44px;
+      gap: 10px 44px;
       font-size: 13.5px;
       color: var(--muted);
     }
@@ -108,29 +164,68 @@
     footer a:hover { color: var(--olive); }
 
     @media (max-width: 480px) {
-      nav, footer { gap: 28px; }
+      nav { gap: 10px 20px; }
+      footer { gap: 10px 28px; }
       .logo { width: 92px; height: 92px; }
       .line { font-size: 16px; }
+      section { padding: 60px 24px; }
+      h2 { font-size: 23px; }
     }
   </style>
 </head>
 <body>
   <nav>
+    <a href="#about">About</a>
+    <a href="#membership">Membership</a>
     <a href="https://instagram.com/halatheapp" target="_blank" rel="noopener">Instagram</a>
   </nav>
 
-  <main>
+  <header class="hero">
     <img class="logo" src="logo.png?v=5" alt="Hala" width="108" height="108" />
     <p class="overline">A Private Community</p>
     <p class="line">By application only.</p>
     <span class="pill">Coming Soon to the App&nbsp;Store</span>
     <p class="note">Membership is by application, through the app.</p>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="wrap">
+        <p class="overline">About Hala</p>
+        <h2>Where faith, elegance, and connection meet.</h2>
+        <p>Hala is a private, members-only community for the world&rsquo;s most distinguished Middle Easterners. Designed for those who value both tradition and modernity, Hala offers a discreet, curated space where meaningful connections flourish.</p>
+        <p>Membership is highly selective, with entry granted by application or referral from an existing member, ensuring a trusted network of accomplished individuals. Hala is for those who seek more than just a match.</p>
+      </div>
+    </section>
+
+    <section id="membership">
+      <div class="wrap">
+        <p class="overline">Membership</p>
+        <h2>How to join</h2>
+        <ol class="steps">
+          <li><b>Apply in the app.</b> Tell us about yourself and add your photos. Applicants must be 18 or older.</li>
+          <li><b>Committee review.</b> Every application is read by the Hala membership committee.</li>
+          <li><b>Join the community.</b> Approved applicants are invited to become members, and members can meet, match and message one another.</li>
+        </ol>
+        <p class="small">Hala is coming soon to the App Store for iPhone.</p>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="wrap">
+        <p class="overline">Privacy and Safety</p>
+        <h2>Discreet by design</h2>
+        <p>Profiles are visible only to approved members. Members can block or report anyone, and can delete their account from inside the app at any time.</p>
+        <p>Read our <a class="link" href="/privacy.html">Privacy Policy</a> and <a class="link" href="/terms.html">Terms of Service</a>.</p>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <span>&copy;2026 Hala</span>
+    <span>&copy; 2026 Hala App, LLC</span>
     <a href="/terms.html">Terms of Service</a>
     <a href="/privacy.html">Privacy Policy</a>
+    <a href="mailto:support@halatheapp.com">Contact</a>
   </footer>
 </body>
 </html>
